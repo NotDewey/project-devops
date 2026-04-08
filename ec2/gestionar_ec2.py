@@ -9,14 +9,17 @@ def listar():
         for i in r['Instances']:
             print(i['InstanceId'], i['State']['Name'])
 
+# Función para iniciar instancia
 def iniciar(instance_id):
     ec2.start_instances(InstanceIds=[instance_id])
     print(f"Iniciando {instance_id}")
 
+# Función para detener instancia
 def detener(instance_id):
     ec2.stop_instances(InstanceIds=[instance_id])
     print(f"Deteniendo {instance_id}")
 
+# Función para terminar instancia
 def terminar(instance_id):
     ec2.terminate_instances(InstanceIds=[instance_id])
     print(f"Terminando {instance_id}")
