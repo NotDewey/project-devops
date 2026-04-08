@@ -10,5 +10,7 @@ def listar():
             print(i['InstanceId'], i['State']['Name'])
 
 if __name__ == "__main__":
-    if sys.argv[1] == "listar":
+    if len(sys.argv) < 2:
+        print("Uso: python3 gestionar_ec2.py listar")
+    elif sys.argv[1] == "listar":
         listar()
